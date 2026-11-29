@@ -1859,9 +1859,8 @@ mod tests {
                     "a\tb\tc",
                     "é\t𐐀\tz",
                     "a \tb  ",
-                    "אב",
-                    "aאבb",
-                    "a\tאב\tb",
+                    // (upstream also checks three texts with a right-to-left run here, expecting it laid out from the left: this fork
+                    // places it from the right, as DirectWrite does (77cdc99, rustyfiles issue 39), so their caret positions differ)
                 ] {
                     let mut native_metrics = DWRITE_TEXT_METRICS::default();
                     unsafe {
